@@ -115,8 +115,7 @@ HF_TOKEN=...
 Use `MiniMaxProvider` for the OpenAI-compatible API or
 `MiniMaxAnthropicProvider` for the Anthropic-compatible API in `config.py`.
 Both default to `minimax-m3.1-flash` when no model is supplied; use `minimax-m3`
-to select MiniMax-M3 explicitly. Existing explicit `minimax-m2.7` configurations
-still resolve to their original model, and custom model IDs pass through unchanged.
+to select MiniMax-M3 explicitly. Custom model IDs pass through unchanged.
 MiniMax uses global API endpoints by default. To use the China endpoints, add:
 
 ```sh

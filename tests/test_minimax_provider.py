@@ -19,8 +19,6 @@ class MiniMaxProviderTests(unittest.TestCase):
         ("MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash"),
         ("minimax-m3", "MiniMax-M3"),
         ("MiniMax-M3", "MiniMax-M3"),
-        ("minimax-m2.7", "MiniMax-M2.7"),
-        ("MiniMax-M2.7", "MiniMax-M2.7"),
         ("custom-model-id", "custom-model-id"),
     )
     tools = {

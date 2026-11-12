@@ -85,9 +85,6 @@ _MINIMAX_ALIASES = {
     "minimax-m3": "MiniMax-M3",
 }
 
-# Resolve explicitly configured legacy aliases without advertising them.
-_MINIMAX_LEGACY_ALIASES = {"minimax-m2.7": "MiniMax-M2.7"}
-
 
 class MiniMaxProvider(OpenAIBaseProvider):
     base_url = os.getenv("MINIMAX_OPENAI_BASE_URL", "https://api.minimax.io/v1")
@@ -95,7 +92,7 @@ class MiniMaxProvider(OpenAIBaseProvider):
     aliases = _MINIMAX_ALIASES
 
     def __init__(self, model="minimax-m3.1-flash"):
-        super().__init__(_MINIMAX_LEGACY_ALIASES.get(model, model))
+        super().__init__(model)
 
 
 class MiniMaxAnthropicProvider(AnthropicBaseProvider):
@@ -106,7 +103,7 @@ class MiniMaxAnthropicProvider(AnthropicBaseProvider):
     aliases = _MINIMAX_ALIASES
 
     def __init__(self, model="minimax-m3.1-flash"):
-        super().__init__(_MINIMAX_LEGACY_ALIASES.get(model, model))
+        super().__init__(model)
 
 
 class MoonshotProvider(OpenAIBaseProvider):
