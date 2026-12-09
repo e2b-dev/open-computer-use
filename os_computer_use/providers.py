@@ -80,6 +80,33 @@ class MistralProvider(MistralBaseProvider):
     }
 
 
+_MINIMAX_ALIASES = {
+    "minimax-m4": "MiniMax-M4",
+    "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
+    "minimax-m3": "MiniMax-M3",
+}
+
+
+class MiniMaxProvider(OpenAIBaseProvider):
+    base_url = os.getenv("MINIMAX_OPENAI_BASE_URL", "https://api.minimax.io/v1")
+    api_key = os.getenv("MINIMAX_API_KEY")
+    aliases = _MINIMAX_ALIASES
+
+    def __init__(self, model="minimax-m3.1-flash"):
+        super().__init__(model)
+
+
+class MiniMaxAnthropicProvider(AnthropicBaseProvider):
+    base_url = os.getenv(
+        "MINIMAX_ANTHROPIC_BASE_URL", "https://api.minimax.io/anthropic"
+    )
+    api_key = os.getenv("MINIMAX_API_KEY")
+    aliases = _MINIMAX_ALIASES
+
+    def __init__(self, model="minimax-m3.1-flash"):
+        super().__init__(model)
+
+
 class MoonshotProvider(OpenAIBaseProvider):
     base_url = "https://api.moonshot.cn/v1"
     api_key = os.getenv("MOONSHOT_API_KEY")
