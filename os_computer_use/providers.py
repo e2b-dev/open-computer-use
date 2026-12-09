@@ -81,6 +81,7 @@ class MistralProvider(MistralBaseProvider):
 
 
 _MINIMAX_ALIASES = {
+    "minimax-m4": "MiniMax-M4",
     "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
     "minimax-m3": "MiniMax-M3",
 }

@@ -15,6 +15,8 @@ from os_computer_use.providers import MiniMaxAnthropicProvider, MiniMaxProvider
 class MiniMaxProviderTests(unittest.TestCase):
     models = (
         (None, "MiniMax-M3.1-Flash"),
+        ("minimax-m4", "MiniMax-M4"),
+        ("MiniMax-M4", "MiniMax-M4"),
         ("minimax-m3.1-flash", "MiniMax-M3.1-Flash"),
         ("MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash"),
         ("minimax-m3", "MiniMax-M3"),
@@ -30,6 +32,7 @@ class MiniMaxProviderTests(unittest.TestCase):
 
     def test_aliases_advertise_flash_first_and_m3_only(self):
         expected = [
+            ("minimax-m4", "MiniMax-M4"),
             ("minimax-m3.1-flash", "MiniMax-M3.1-Flash"),
             ("minimax-m3", "MiniMax-M3"),
         ]
