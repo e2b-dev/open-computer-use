@@ -119,8 +119,8 @@ class SandboxAgent:
         quoted = shlex.quote(text)
         # xdotool exits 0 even when libxdo rejects the text, so check stderr.
         result = self.sandbox.commands.run(
-            "export LC_ALL=C.UTF-8 LANG=C.UTF-8; "
-            f"xdotool type --delay {TYPING_DELAY_MS} {quoted}"
+            "export LC_ALL=C.UTF-8 LANG=C.UTF-8 DISPLAY=${DISPLAY:-:0}; "
+            f"xdotool type --delay {TYPING_DELAY_MS} -- {quoted}"
         )
         if result.stderr and "Invalid multi-byte sequence" in result.stderr:
             raise RuntimeError(result.stderr.strip())
@@ -129,10 +129,10 @@ class SandboxAgent:
     def click_element(self, query, click_command, action_name="click"):
         """Base method for all click operations"""
         self.screenshot()
-        position = grounding_model.call(query, self.latest_screenshot)
         with Image.open(self.latest_screenshot) as image:
             width, height = image.size
         try:
+            position = grounding_model.call(query, self.latest_screenshot)
             position = coerce_point(position, width, height)
         except (TypeError, ValueError, KeyError, json.JSONDecodeError) as exc:
             return f"Error locating '{query}': {exc}"

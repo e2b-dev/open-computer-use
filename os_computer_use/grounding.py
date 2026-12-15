@@ -1,5 +1,6 @@
 from PIL import Image, ImageDraw
 import json
+import math
 import re
 
 
@@ -47,15 +48,29 @@ def _number(value):
         return _number(value[0])
     if isinstance(value, bool) or value is None:
         raise TypeError(f"expected a number, got {value!r}")
-    return float(value)
+    num = float(value)
+    if not math.isfinite(num):
+        raise ValueError(f"expected a finite number, got {value!r}")
+    return num
 
 
 def _pair(value):
     if isinstance(value, str):
-        match = re.search(r"\{.*\}|\[.*\]", value, re.S)
-        if not match:
-            raise ValueError(f"Grounding model did not return a point: {value}")
-        value = json.loads(match.group(0))
+        decoder = json.JSONDecoder()
+        last_error = None
+        for match in re.finditer(r"[\{\[]", value):
+            try:
+                candidate, _ = decoder.raw_decode(value, match.start())
+            except json.JSONDecodeError as exc:
+                last_error = exc
+                continue
+            try:
+                return _pair(candidate)
+            except (TypeError, ValueError, KeyError) as exc:
+                last_error = exc
+        if last_error is not None:
+            raise last_error
+        raise ValueError(f"Grounding model did not return a point: {value}")
     if isinstance(value, dict):
         if "x" not in value and "point" in value:
             return _pair(value["point"])
@@ -80,10 +95,23 @@ def _pair(value):
 
 def coerce_point(value, width, height):
     """Turn a model point into in-bounds pixel coordinates."""
+    if width <= 0 or height <= 0:
+        raise ValueError(f"invalid image dimensions: {width}x{height}")
     x, y = _pair(value)
-    if 0 <= x <= 1 and 0 <= y <= 1 and (width > 1 or height > 1):
+    if (
+        0 <= x <= 1
+        and 0 <= y <= 1
+        and (width > 1 or height > 1)
+        and (x % 1 != 0 or y % 1 != 0)
+    ):
         x, y = x * width, y * height
-    elif (x > width or y > height) and 0 <= x <= 1000 and 0 <= y <= 1000:
+    elif (
+        width < 1000
+        and height < 1000
+        and (x > width or y > height)
+        and 0 <= x <= 1000
+        and 0 <= y <= 1000
+    ):
         x, y = x / 1000 * width, y / 1000 * height
     return max(0, min(width - 1, int(round(x)))), max(0, min(height - 1, int(round(y))))
 
