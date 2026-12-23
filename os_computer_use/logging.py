@@ -1,3 +1,4 @@
+import html
 import os
 
 
@@ -65,7 +66,7 @@ class Logger:
             color_info = self.css_color_map.get(
                 entry["color"], (entry["color"], "#f5f5f5")
             )
-            content += f"<p style='color:{color_info[0]};background:{color_info[1]}'>{entry['text']}</p>\n"
+            content += f"<p style='color:{color_info[0]};background:{color_info[1]}'>{html.escape(str(entry['text']))}</p>\n"
 
         with open(filepath, "w") as f:
             f.write(self.log_file_template.replace("{{content}}", content))
